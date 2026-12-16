@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neelesh Kumar Saini, AI engineer</title>
+<meta name="claude:search" content="Portfolio of Neelesh Kumar Saini, who is applying for AI engineer roles. Visitors can try an object detection overlap score and image filters, filter projects, and get in touch. Styled like a survey map.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2ef;--card:#fff;--ink:#102a33;--mute:#4d656b;--line:#c5d3cf;--acc:#b8401c;--teal:#146863;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d24;--card:#132a33;--ink:#e6efec;--mute:#9fb5b8;--line:#2b4650;--acc:#ff855f;--teal:#5cc4bc;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1d24;--card:#132a33;--ink:#e6efec;--mute:#9fb5b8;--line:#2b4650;--acc:#ff855f;--teal:#5cc4bc;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:16px 0}
+a{color:var(--teal)}
+h1{font-stretch:125%;font-weight:800;font-size:clamp(2rem,7vw,3.8rem);line-height:1.05;margin:32px 0 12px}
+h2{font-stretch:115%;margin:64px 0 16px;font-size:1.6rem}
+h3{margin:0 0 4px;font-size:1.1rem}p{max-width:68ch}
+.mute{color:var(--mute)}
+button,.btn{font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+canvas{width:100%;height:auto;border:1.5px solid var(--line);border-radius:6px;display:block;background:#8aa08c}
+#iou{touch-action:none;cursor:move}
+output{font-weight:700;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+article{background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:18px}
+article.plan{border-style:dashed;background:transparent}
+article.hit{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tag{color:var(--acc);font-size:.9rem;font-weight:600}
+details summary{cursor:pointer;color:var(--teal)}
+dt{font-weight:700;margin-top:14px}dd{margin:0;color:var(--mute)}
+footer{padding-top:40px;padding-bottom:40px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="#lab">Vision lab</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#path">Experience</a><a href="#contact">Contact</a></nav>
+<h1>Neelesh Kumar Saini</h1>
+<p><strong>Aspiring AI engineer.</strong> M.Tech Data Science student at Gautam Buddha University (93.3%), B.Tech in CSE, GATE 2025 qualified in Computer Science. I build machine learning projects, dashboards and software.</p>
+<div class="row"><a class="btn main" href="#contact">Contact me</a><a class="btn" href="#work">See my projects</a></div>
+</header>
+<main>
+<section id="lab">
+<h2>Vision lab</h2>
+<p>Object detectors are judged by how well a predicted box overlaps the true one. Drag the orange box over the vehicle and watch the score (Intersection over Union).</p>
+<canvas id="iou" width="640" height="300" tabindex="0" aria-label="Drag or use arrow keys to move the predicted box"></canvas>
+<p aria-live="polite">IoU: <output id="score"></output></p>
+<h3>Image filters</h3>
+<p class="mute">Runs in your browser. Try the sample scene or your own photo; nothing is uploaded.</p>
+<div class="row" id="filters"><button data-f="none" aria-pressed="true">Original</button><button data-f="gray">Grayscale</button><button data-f="edge">Sobel edges</button><button data-f="thresh">Threshold</button></div>
+<div class="row"><label>Threshold <input type="range" id="t" min="20" max="235" value="110"></label><label>Your image <input type="file" id="file" accept="image/*"></label></div>
+<canvas id="img" width="640" height="300"></canvas>
+</section>
+
+<section id="work">
+<h2>Projects</h2>
+<div class="row" id="pf"><button data-k="all" aria-pressed="true">All</button><button data-k="built">Built</button><button data-k="research">Research</button><button data-k="plan">Planned</button></div>
+<div class="grid">
+<article data-k="built" data-s="Python,Machine learning,Power BI,Excel"><span class="tag">Built, team lead</span><h3>Movie Recommendation System</h3><p>A machine learning recommender with a dashboard for user behaviour, genre distribution, rating trends and model performance.</p><p class="mute">Python, machine learning, Excel, Power BI</p></article>
+<article data-k="built" data-s="AWS"><span class="tag">Built</span><h3>BurgerBuddy ChatBot</h3><p>A food ordering bot for messaging platforms, with menu options in the chat. Used load balancers and edge servers to reduce latency.</p><p class="mute">AWS Lex, Cognito, IAM, Kommunicate</p></article>
+<article data-k="research" data-s="Machine learning,Python"><span class="tag">Research in progress</span><h3>Early kidney disease detection</h3><p>An explainable, cross-dataset machine learning and deep learning framework for early chronic kidney disease detection, with stable feature identification.</p><p class="mute">M.Tech research</p></article>
+<article data-k="plan" data-s="Python"><span class="tag">Planned</span><h3>Road damage detection</h3><p>Train an object detector on road images, track experiments with MLflow, and analyse failure cases.</p><p class="mute">PyTorch, OpenCV, MLflow</p></article>
+<article data-k="plan" data-s="Python"><span class="tag">Planned</span><h3>3D reconstruction from photos</h3><p>Rebuild a scene from overlapping images, then compare the result with a Gaussian Splatting version.</p><p class="mute">COLMAP, Open3D</p></article>
+<article data-k="plan" data-s="Python"><span class="tag">Planned</span><h3>Reproducible inference pipeline</h3><p>Package a vision model in a container and measure accuracy, processing time and memory use.</p><p class="mute">Docker, MLflow, Git</p></article>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p class="mute">Select a skill to highlight the projects that use it.</p>
+<div class="row" id="sk"><button>Python</button><button>Machine learning</button><button>Power BI</button><button>Excel</button><button>AWS</button></div>
+<p>Also: Java, JavaScript, SQL, HTML, CSS, OOP, Git, Red Hat Linux and AI tools.</p>
+</section>
+
+<section id="path">
+<h2>Experience and education</h2>
+<div class="grid">
+<article><h3>Ongraph Technologies</h3><p class="mute">Software Analyst Trainee, Sep to Dec</p><p>Built a movie ticket booking system.</p><details><summary>What I did</summary><p>Created login and sign-up pages, built the web interface with HTML, CSS, JavaScript, Vue.js and Node.js, and fetched movies from the TMDB API.</p></details></article>
+<article><h3>Oasis Infobyte</h3><p class="mute">Intern, April to May</p><p>Worked on a vehicle reservation system.</p><details><summary>What I did</summary><p>Studied similar applications, wrote the business logic in Java and prepared the MySQL database.</p></details></article>
+</div>
+<dl>
+<dt>M.Tech Data Science, Gautam Buddha University</dt><dd>2025 to 2027, 93.3%</dd>
+<dt>B.Tech CSE, Amrapali Institute of Technology and Sciences</dt><dd>2018 to 2022, 78.64%</dd>
+</dl>
+<details><summary>Certifications and training</summary><ul><li>Introduction to AI, authorized by Google (2026)</li><li>Building and Deploying Applications with Google AI Studio, HCL</li><li>AWS industrial training, Linux World Informatics</li><li>Red Hat 8 and Python 3, Linux World Informatics</li><li>Problem Solving through Programming in C, IIT Madras (NPTEL)</li><li>Responsive Web Design, freeCodeCamp</li><li>Participant, CodeCraft, IgNITion TechFest 2026, GBU</li></ul></details>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>I’m looking for AI engineering roles and internships.</p>
+<div class="row"><a class="btn main" href="mailto:neeleshsaini31@gmail.com">neeleshsaini31@gmail.com</a><button id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/neelesh-saini789/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://leetcode.com/u/Neelesh8/" target="_blank" rel="noopener">LeetCode</a></div>
+</section>
+</main>
+<footer class="mute">Neelesh Kumar Saini</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function scene(c){
+ c.fillStyle='#8aa08c';c.fillRect(0,0,640,300);
+ c.fillStyle='#4a5358';c.fillRect(0,95,640,110);
+ c.fillStyle='#e8e4d0';for(let x=10;x<640;x+=60)c.fillRect(x,148,32,4);
+ c.fillStyle='#b8a67e';for(const[x,y]of[[50,25],[470,230],[520,30]])c.fillRect(x,y,70,45);
+ c.fillStyle='#e9b23c';c.fillRect(250,108,120,32);c.fillStyle='#23323a';c.fillRect(342,112,18,24);
+}
+const cv=$('#iou'),g=cv.getContext('2d'),T={x:250,y:108,w:120,h:32},P={x:90,y:210,w:120,h:32};
+function draw(){
+ scene(g);g.lineWidth=3;
+ g.strokeStyle='#fff';g.setLineDash([6,4]);g.strokeRect(T.x,T.y,T.w,T.h);g.setLineDash([]);
+ g.strokeStyle='#ff5a2a';g.strokeRect(P.x,P.y,P.w,P.h);
+ const i=Math.max(0,Math.min(T.x+T.w,P.x+P.w)-Math.max(T.x,P.x))*Math.max(0,Math.min(T.y+T.h,P.y+P.h)-Math.max(T.y,P.y));
+ const v=i/(2*T.w*T.h-i);
+ $('#score').textContent=v.toFixed(2)+(v>=.5?', counts as a correct detection at 0.5':', a miss at 0.5');
+}
+function move(x,y){P.x=Math.max(0,Math.min(520,x));P.y=Math.max(0,Math.min(268,y));draw()}
+function point(e){const r=cv.getBoundingClientRect();move((e.clientX-r.left)*640/r.width-60,(e.clientY-r.top)*300/r.height-16)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);point(e)};
+cv.onpointermove=e=>{if(e.buttons)point(e)};
+cv.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();move(P.x+d[0],P.y+d[1])}};
+draw();
+const ic=$('#img'),c=ic.getContext('2d',{willReadFrequently:true});let src=null,mode='none';
+function render(){
+ if(src){ic.height=Math.round(640*src.height/src.width);c.drawImage(src,0,0,640,ic.height)}else scene(c);
+ if(mode==='none')return;
+ const w=640,h=ic.height,d=c.getImageData(0,0,w,h),p=d.data,G=new Float32Array(w*h),t=+$('#t').value;
+ for(let i=0;i<w*h;i++)G[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x;let v=G[i];
+  if(mode==='thresh')v=v>t?255:0;
+  if(mode==='edge'){v=0;if(x&&y&&x<w-1&&y<h-1){
+   const gx=G[i-w+1]+2*G[i+1]+G[i+w+1]-G[i-w-1]-2*G[i-1]-G[i+w-1];
+   const gy=G[i+w-1]+2*G[i+w]+G[i+w+1]-G[i-w-1]-2*G[i-w]-G[i-w+1];
+   v=Math.hypot(gx,gy)}}
+  p[i*4]=p[i*4+1]=p[i*4+2]=v;
+ }
+ c.putImageData(d,0,0);
+}
+function press(box,b){$$(box+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+$$('#filters button').forEach(b=>b.onclick=()=>{mode=b.dataset.f;press('#filters',b);render()});
+$('#t').oninput=render;
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{src=im;render()};const r=new FileReader();r.onload=()=>im.src=r.result;r.readAsDataURL(f)};
+render();
+$$('#pf button').forEach(b=>b.onclick=()=>{press('#pf',b);$$('#work article').forEach(a=>a.hidden=b.dataset.k!=='all'&&a.dataset.k!==b.dataset.k)});
+$$('#sk button').forEach(b=>b.onclick=()=>{press('#sk',b);$('#pf button').click();$$('#work article').forEach(a=>a.classList.toggle('hit',a.dataset.s.split(',').includes(b.textContent)));$('#work').scrollIntoView()});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('neeleshsaini31@gmail.com');e.target.textContent='Copied'}catch{e.target.textContent='Select the address to copy'}};
+</script>
+</body>
+</html>
